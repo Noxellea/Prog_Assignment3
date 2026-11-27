@@ -74,7 +74,6 @@ public class Mantis {
         Random rand = new Random();
 
         char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
-        String back = "";
 
         final int RANDOMINDEX = rand.nextInt(3);
         char colour1 = colours[rand.nextInt(colours.length)];
@@ -92,11 +91,11 @@ public class Mantis {
 
         // checks the index of front and places the other 2 colours in order
         if (RANDOMINDEX == 0) {
-            return back = "" + front + colour1 + colour2;
+            return "" + front + colour1 + colour2;
         } else if (RANDOMINDEX == 1) {
-            return back = "" + colour1 + front + colour2;
+            return "" + colour1 + front + colour2;
         } else {
-            return back = "" + colour1 + colour2 + front;
+            return "" + colour1 + colour2 + front;
         }
     }
 
@@ -172,5 +171,6 @@ public class Mantis {
 
     public static void printColour(char colour) {
 
+        System.out.println();
     }
 }
