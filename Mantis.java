@@ -106,7 +106,7 @@ public class Mantis {
 
         String[] deck = new String[105];
 
-        for (int i = 0; i < 7; i++) { // 7 different colours
+        for (int i = 0; i < colours.length; i++) { // 7 different colours
             for (int j = 0; j < 15; j++) { // 15 cards per colour
                 String card = "" + colours[i] + generateBack(colours[i]);
                 deck[i * 15 + j] = card; // uses a base 15 system, once one colour is done, increases the value for
