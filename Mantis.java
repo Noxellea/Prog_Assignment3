@@ -1,0 +1,176 @@
+import java.util.Random;
+
+public class Mantis {
+    public static void main(String[] args) {
+        // printInstructions();
+        // System.out.println(getFront("YRGD"));
+        // System.out.println(getFront("ODJT"));
+        // System.out.println(getBack("YRGD"));
+        // System.out.println(getBack("ODJT"));
+        // System.out.println(generateBack('V'));
+        // System.out.println(generateBack('G'));
+
+        // String[] deck = buildDeck();
+        // shuffleDeck(deck);
+        // String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
+        // String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
+
+        // for (int i = 0; i < 105; i++) {
+        // System.out.println(deck[i]);
+        // }
+
+        // System.out.println(peekCard(testDeck2));
+        // System.out.println(peekCard(testDeck1));
+        // System.out.println(drawCard(testDeck2));
+        // System.out.println(drawCard(testDeck1));
+
+        // String[] tank = dealTank(testDeck2);
+        // for (int i = 0; i < tank.length; i++) {
+        // System.out.println(tank[i]);
+        // }
+
+    }
+
+    public static void printInstructions() {
+        System.out.println("HOW TO PLAY\n" +
+                "Each player starts with four cards in their Tank.\n" +
+                "The first player to score at least 15 cards wins.\n" +
+                "\n" +
+                "ON YOUR TURN\n" +
+                "You will see three colours on the vack of the next card.\n" +
+                "Its gront colour is one those three colours.\n" +
+                "Choose Score or Steal before the front is revealed.\n" +
+                "\n" +
+                "SCORE\n" +
+                "If the drawn colour matches cards in your Tank, move all\n" +
+                "matching cards and the drawn card to your Score Pile." +
+                "Otherwise, add the drawn card to your Tank.\n" +
+                "\n" +
+                "STEAL\n" +
+                "If the drawn colour matches cards in your opponent's Tank,\n" +
+                "move all matching cards and the drawn card to your Tank.\n" +
+                "You then get another turn.\n" +
+                "Otherwise, add the drawn card to your opponent's Tank\n" +
+                "\n" +
+                "ENDING THE GAME\n" +
+                "Your score is the number of cards in your Score Pile.\n" +
+                "If the deck runs out, the player with the higher score wins.\n" +
+                "If both score are equal, the game end in a tie.\n" +
+                "\n" +
+                "COLOUR CODES\n" +
+                "R = Red, O = Orange, Y = Yellow, G = Green\n" +
+                "B = Blue, V = Violet, P = Pink.");
+    }
+
+    public static char getFront(String card) {
+        return card.charAt(0);
+    }
+
+    public static String getBack(String card) {
+        return card.substring(1);
+    }
+
+    public static String generateBack(char front) {
+        Random rand = new Random();
+
+        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        String back = "";
+
+        final int RANDOMINDEX = rand.nextInt(3);
+        char colour1 = colours[rand.nextInt(colours.length)];
+        char colour2 = colours[rand.nextInt(colours.length)];
+
+        // prevents colour2 from being the same colour as the front
+        while (colour2 == front) {
+            colour2 = colours[rand.nextInt(colours.length)];
+        }
+
+        // prevents colour1 from being the same as any other previously picked colour
+        while (colour1 == front || colour1 == colour2) {
+            colour1 = colours[rand.nextInt(colours.length)];
+        }
+
+        // checks the index of front and places the other 2 colours in order
+        if (RANDOMINDEX == 0) {
+            return back = "" + front + colour1 + colour2;
+        } else if (RANDOMINDEX == 1) {
+            return back = "" + colour1 + front + colour2;
+        } else {
+            return back = "" + colour1 + colour2 + front;
+        }
+    }
+
+    public static String[] buildDeck() {
+        Random rand = new Random();
+
+        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+
+        String[] deck = new String[105];
+
+        for (int i = 0; i < 7; i++) { // 7 different colours
+            for (int j = 0; j < 15; j++) { // 15 cards per colour
+                String card = "" + colours[i] + generateBack(colours[i]);
+                deck[i * 15 + j] = card; // uses a base 15 system, once one colour is done, increases the value for
+                                         // first loop
+            }
+        }
+
+        return deck;
+
+    }
+
+    public static void shuffleDeck(String[] deck) {
+
+        Random rand = new Random();
+
+        for (int i = 0; i < deck.length; i++) {
+
+            int randomIndex = rand.nextInt(deck.length);
+
+            String temp = deck[i];
+            deck[i] = deck[randomIndex];
+            deck[randomIndex] = temp;
+        }
+    }
+
+    public static String peekCard(String[] deck) {
+        for (int i = 0; i < deck.length; i++) {
+            if (deck[i].charAt(0) != '0') { // skips the index if it is a 0
+                return getBack(deck[i]);
+            }
+        }
+        return "";
+
+    }
+
+    public static String drawCard(String[] deck) {
+        for (int i = 0; i < deck.length; i++) {
+            if (deck[i].charAt(0) != '0') { // skips the index if it is a 0
+                String card = deck[i];
+                deck[i] = "0";
+                return card;
+            }
+        }
+        return "0";
+    }
+
+    public static String[] dealTank(String[] deck) {
+        String[] tank = new String[deck.length];
+
+        // replaces every index in the array with a "0"
+        for (int i = 0; i < tank.length; i++) {
+            tank[i] = "0";
+        }
+
+        // replaces the first 4 array values with the first four available cards in deck
+        for (int i = 0; i < 4; i++) {
+            tank[i] = drawCard(deck);
+        }
+
+        return tank;
+    }
+
+    public static void printColour(char colour) {
+
+    }
+}
