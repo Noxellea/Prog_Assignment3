@@ -29,13 +29,13 @@ public class Mantis {
         // System.out.println(tank[i]);
         // }
 
-        printColour('V');
-        printColour('R');
-        printColour('B');
-        printColour('P');
-        printColour('Y');
-        printColour('G');
-        printColour('O');
+        // printColour('V');
+        // printColour('R');
+        // printColour('B');
+        // printColour('P');
+        // printColour('Y');
+        // printColour('G');
+        // printColour('O');
     
     }
 
@@ -109,15 +109,17 @@ public class Mantis {
 
     public static String[] buildDeck() {
         Random rand = new Random();
+        final int FULLDECK = 105;
+        final int CARDSPERCOLOUR = 15;
 
         char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
-        String[] deck = new String[105];
+        String[] deck = new String[FULLDECK];
 
         for (int i = 0; i < colours.length; i++) { // 7 different colours
-            for (int j = 0; j < 15; j++) { // 15 cards per colour
+            for (int j = 0; j < CARDSPERCOLOUR; j++) { // 15 cards per colour
                 String card = "" + colours[i] + generateBack(colours[i]);
-                deck[i * 15 + j] = card; // uses a base 15 system, once one colour is done, increases the value for
+                deck[i * CARDSPERCOLOUR + j] = card; // uses a base 15 system, once one colour is done, increases the value for
                                          // first loop
             }
         }
@@ -178,7 +180,7 @@ public class Mantis {
     }
 
     public static void printColour(char colour) {
-        
+
         String csi = "\u001b["; // Control Sequence Introducer
         String reset = csi + 0 + "m";
 
@@ -189,12 +191,16 @@ public class Mantis {
 
         for (int i = 0; i < colourNames.length; i++) {
             if (colour == colourNames[i]) {
+
                 String red = coloursRed[i] + ";";
                 String green = coloursGreen[i] + ";";
                 String blue = coloursBlue[i] + "";
+
                 String background = csi + "48;2;" + red + green + blue + "m";
                 System.out.print(background + "  " + colour + "  " + reset);
             }
         }
     }
+    
+    public static void printTank
 }
