@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class Mantis {
     public static void main(String[] args) {
@@ -10,7 +11,7 @@ public class Mantis {
         // System.out.println(generateBack('V'));
         // System.out.println(generateBack('G'));
 
-        // String[] deck = buildDeck();
+        String[] deck = buildDeck();
         // shuffleDeck(deck);
         String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
         String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
@@ -54,21 +55,39 @@ public class Mantis {
 
         // System.out.println(countCards(testDeck1));
         // System.out.println(countCards(testDeck2));
-        
+
         // System.out.println(countColours(testDeck1, 'P'));
         // System.out.println(countColours(testDeck2, 'B'));
 
         // addCard(testDeck1, "ABRF");
         // addCard(testDeck2, "ABRF");
 
+        // moveColour(testDeck1, testDeck2, 'V');
+
         // for (int i = 0; i < testDeck2.length; i++) {
-            // System.out.println(testDeck2[i]);
+        // System.out.println(testDeck2[i]);
         // }
 
         // for (int i = 0; i < testDeck1.length; i++) {
-            // System.out.println(testDeck1[i]);
+        // System.out.println(testDeck1[i]);
         // }
 
+        String[] scorePile = { "PYVP", "0", "0", "0" };
+        String[] scorePile1 = { "0", "0", "0", "0" };
+
+        // score(testDeck1, scorePile, "GYRG");
+        // System.out.println(steal(scorePile, testDeck1, "PPOV"));
+        // System.out.println(steal(scorePile, testDeck1, "BBOV"));
+
+        // for (int i = 0; i < scorePile.length; i++) {
+        // System.out.println(scorePile[i]);
+        // }
+
+        // printGame(testDeck1, testDeck2, scorePile, scorePile1);
+        // System.out.println(playTurn(deck, testDeck1, testDeck1, scorePile));
+
+        // announceWinner(scorePile, scorePile1);
+    
     }
 
     public static void printInstructions() {
@@ -254,7 +273,7 @@ public class Mantis {
                 final char FRONTINDEX = getFront(tank[j]);
                 final char SECONDINDEX = getFront(tank[j + 1]);
 
-                if (FRONTINDEX > SECONDINDEX || FRONTINDEX == '0') {
+                if ((FRONTINDEX > SECONDINDEX || FRONTINDEX == '0') && SECONDINDEX != '0') {
                     String temp = tank[j];
                     tank[j] = tank[j + 1];
                     tank[j + 1] = temp;
@@ -293,13 +312,122 @@ public class Mantis {
 
     public static void addCard(String[] cards, String card) {
 
+        boolean added = false;
+
         for (int i = 0; i < cards.length; i++) {
-            if (cards[i].charAt(0) == '0') {
+            if (cards[i].charAt(0) == '0' && !added) {
                 cards[i] = card;
+                added = true;
             }
         }
 
     }
 
+    public static void moveColour(String[] source, String[] destination, char colour) {
+
+        for (int i = 0; i < source.length; i++) {
+            if (source[i].charAt(0) == colour) {
+
+                addCard(destination, source[i]);
+                source[i] = "0";
+
+            }
+        }
+
+    }
+
+    public static void score(String[] tank, String[] scorePile, String card) {
+
+        addCard(scorePile, card);
+        moveColour(tank, scorePile, card.charAt(0));
+
+    }
+
+    public static boolean steal(String[] ownTank, String[] opponentTank, String card) {
+
+        for (int i = 0; i < opponentTank.length; i++) {
+            if (opponentTank[i].charAt(0) == card.charAt(0)) {
+                moveColour(opponentTank, ownTank, card.charAt(0));
+                addCard(ownTank, card);
+                sortTank(ownTank);
+                sortTank(opponentTank);
+                return true;
+            }
+        }
+
+        addCard(opponentTank, card);
+        sortTank(opponentTank);
+        return false;
+
+    }
+
+    public static void printGame(String[] tank1, String[] tank2, String[] score1, String[] score2) {
+        System.out.println("---------------- MANTIS ----------------");
+        System.out.print("Player 1's Tank: ");
+        printTank(tank1);
+        System.out.print("\nPlayer 1's Score: ");
+        System.out.print(countCards(score1) + "\n");
+        System.out.print("\nPlayer 2's Tank: ");
+        printTank(tank2);
+        System.out.print("\nPlayer 2's Score: ");
+        System.out.print(countCards(score2) + "\n");
+        System.out.print("----------------------------------------");
+    }
+
+    public static boolean playTurn(String[] deck, String[] ownTank, String[] opponentTank, String[] scorePile) {
+        Scanner reader = new Scanner(System.in);
+
+        System.out.println("");
+        System.out.print("Next card's back: ");
+        String backCard = peekCard(deck);
+        for (int i = 0; i < backCard.length(); i++) {
+            printColour(backCard.charAt(i));
+        }
+        System.out.print("\nWould you like to score or steal?");
+        String input = reader.nextLine();
+        while (!(input.equals("score") || input.equals("steal"))) {
+            System.out.println("Please enter a valid input");
+            input = reader.nextLine();
+        }
+
+        String card = drawCard(deck);
+        System.out.print("\nYou drew: ");
+        printColour(card.charAt(0));
+
+        if (input.equals("score")) {
+            score(ownTank, scorePile, card);
+            return false;
+        } else {
+            return steal(ownTank, opponentTank, card);
+        }
+
+    }
+    
+    public static void announceWinner(String[] score1, String[] score2) {
+
+        int player1 = countCards(score1);
+        int player2 = countCards(score2);
+
+        if (player1 >= 15 || player2 >= 15) {
+            if (player1 > player2) {
+                System.out.println("Player 1 wins!");
+            } else if (player1 < player2) {
+                System.out.println("Player 2 wins!");
+            } else {
+                System.out.println("It's a tie");
+            }
+        } else {
+            System.out.println("The deck is empty!");
+            if (player1 > player2) {
+                System.out.println("Player 1 wins!");
+            } else if (player1 < player2) {
+                System.out.println("Player 2 wins!");
+            } else {
+                System.out.println("It's a tie");
+            }
+        }
+
+    }
+    
 
 }
