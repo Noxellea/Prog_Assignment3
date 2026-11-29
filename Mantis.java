@@ -45,12 +45,30 @@ public class Mantis {
         // sortTank(testDeck2);
 
         // for (int i = 0; i < testDeck1.length; i++) {
-            // System.out.println(testDeck1[i]);
+        // System.out.println(testDeck1[i]);
         // }
+
+        // for (int i = 0; i < testDeck2.length; i++) {
+        // System.out.println(testDeck2[i]);
+        // }
+
+        // System.out.println(countCards(testDeck1));
+        // System.out.println(countCards(testDeck2));
+        
+        // System.out.println(countColours(testDeck1, 'P'));
+        // System.out.println(countColours(testDeck2, 'B'));
+
+        // addCard(testDeck1, "ABRF");
+        // addCard(testDeck2, "ABRF");
 
         // for (int i = 0; i < testDeck2.length; i++) {
             // System.out.println(testDeck2[i]);
         // }
+
+        // for (int i = 0; i < testDeck1.length; i++) {
+            // System.out.println(testDeck1[i]);
+        // }
+
     }
 
     public static void printInstructions() {
@@ -235,7 +253,7 @@ public class Mantis {
 
                 final char FRONTINDEX = getFront(tank[j]);
                 final char SECONDINDEX = getFront(tank[j + 1]);
-                
+
                 if (FRONTINDEX > SECONDINDEX || FRONTINDEX == '0') {
                     String temp = tank[j];
                     tank[j] = tank[j + 1];
@@ -245,4 +263,43 @@ public class Mantis {
         }
 
     }
+
+    public static int countCards(String[] cards) {
+
+        int numCards = 0;
+
+        for (int i = 0; i < cards.length; i++) {
+            if (cards[i].charAt(0) != '0') {
+                numCards += 1;
+            }
+        }
+
+        return numCards;
+
+    }
+
+    public static int countColours(String[] cards, char colour) {
+
+        int numColour = 0;
+
+        for (int i = 0; i < cards.length; i++) {
+            if (cards[i].charAt(0) == colour) {
+                numColour += 1;
+            }
+        }
+
+        return numColour;
+    }
+
+    public static void addCard(String[] cards, String card) {
+
+        for (int i = 0; i < cards.length; i++) {
+            if (cards[i].charAt(0) == '0') {
+                cards[i] = card;
+            }
+        }
+
+    }
+
+
 }
