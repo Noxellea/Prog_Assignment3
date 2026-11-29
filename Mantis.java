@@ -37,10 +37,20 @@ public class Mantis {
         // printColour('G');
         // printColour('O');
 
-        printTank(testDeck1);
-        System.out.println("\n");
-        printTank(testDeck2);
-    
+        // printTank(testDeck1);
+        // System.out.println("\n");
+        // printTank(testDeck2);
+
+        // sortTank(testDeck1);
+        // sortTank(testDeck2);
+
+        // for (int i = 0; i < testDeck1.length; i++) {
+            // System.out.println(testDeck1[i]);
+        // }
+
+        // for (int i = 0; i < testDeck2.length; i++) {
+            // System.out.println(testDeck2[i]);
+        // }
     }
 
     public static void printInstructions() {
@@ -85,7 +95,7 @@ public class Mantis {
     public static String generateBack(char front) {
         Random rand = new Random();
 
-        final char[] COLOURS = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final char[] COLOURS = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
         final int RANDOMINDEX = rand.nextInt(3);
         char colour1 = COLOURS[rand.nextInt(COLOURS.length)];
@@ -116,7 +126,7 @@ public class Mantis {
         final int FULLDECK = 105;
         final int CARDSPERCOLOUR = 15;
 
-        final char[] COLOURS = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final char[] COLOURS = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
         String[] deck = new String[FULLDECK];
 
@@ -188,10 +198,10 @@ public class Mantis {
         final String CSI = "\u001b["; // Control Sequence Introducer
         final String RESET = CSI + 0 + "m";
 
-        final char[] COLOURNAMES = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
-        final int[] COLOURSRED = new int[] { 255, 255, 255, 0, 0, 128, 255 };
-        final int[] COLOURSGREEN = new int[] { 0, 165, 255, 255, 0, 0, 192 };
-        final int[] COLOURSBLUE = new int[] { 0, 0, 0, 0, 255, 128, 203 };
+        final char[] COLOURNAMES = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final int[] COLOURSRED = { 255, 255, 255, 0, 0, 128, 255 };
+        final int[] COLOURSGREEN = { 0, 165, 255, 255, 0, 0, 192 };
+        final int[] COLOURSBLUE = { 0, 0, 0, 0, 255, 128, 203 };
 
         for (int i = 0; i < COLOURNAMES.length; i++) {
             if (colour == COLOURNAMES[i]) {
@@ -207,12 +217,30 @@ public class Mantis {
     }
     
     public static void printTank(String[] tank) {
-        
+
         for (int i = 0; i < tank.length; i++) {
-            if (tank[i] != "0") {
+            if (tank[i].charAt(0) != '0') {
                 char front = getFront(tank[i]);
 
                 printColour(front);
+            }
+        }
+
+    }
+    
+    public static void sortTank(String[] tank) {
+
+        for (int i = 0; i < tank.length - 1; i++) {
+            for (int j = 0; j < tank.length - i - 1; j++) {
+
+                final char FRONTINDEX = getFront(tank[j]);
+                final char SECONDINDEX = getFront(tank[j + 1]);
+                
+                if (FRONTINDEX > SECONDINDEX || FRONTINDEX == '0') {
+                    String temp = tank[j];
+                    tank[j] = tank[j + 1];
+                    tank[j + 1] = temp;
+                }
             }
         }
 
