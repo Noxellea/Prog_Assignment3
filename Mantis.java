@@ -12,8 +12,8 @@ public class Mantis {
 
         // String[] deck = buildDeck();
         // shuffleDeck(deck);
-        // String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
-        // String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
+        String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
+        String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
 
         // for (int i = 0; i < 105; i++) {
         // System.out.println(deck[i]);
@@ -36,6 +36,10 @@ public class Mantis {
         // printColour('Y');
         // printColour('G');
         // printColour('O');
+
+        printTank(testDeck1);
+        System.out.println("\n");
+        printTank(testDeck2);
     
     }
 
@@ -81,20 +85,20 @@ public class Mantis {
     public static String generateBack(char front) {
         Random rand = new Random();
 
-        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final char[] COLOURS = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
         final int RANDOMINDEX = rand.nextInt(3);
-        char colour1 = colours[rand.nextInt(colours.length)];
-        char colour2 = colours[rand.nextInt(colours.length)];
+        char colour1 = COLOURS[rand.nextInt(COLOURS.length)];
+        char colour2 = COLOURS[rand.nextInt(COLOURS.length)];
 
         // prevents colour2 from being the same colour as the front
         while (colour2 == front) {
-            colour2 = colours[rand.nextInt(colours.length)];
+            colour2 = COLOURS[rand.nextInt(COLOURS.length)];
         }
 
         // prevents colour1 from being the same as any other previously picked colour
         while (colour1 == front || colour1 == colour2) {
-            colour1 = colours[rand.nextInt(colours.length)];
+            colour1 = COLOURS[rand.nextInt(COLOURS.length)];
         }
 
         // checks the index of front and places the other 2 colours in order
@@ -112,13 +116,13 @@ public class Mantis {
         final int FULLDECK = 105;
         final int CARDSPERCOLOUR = 15;
 
-        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final char[] COLOURS = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
         String[] deck = new String[FULLDECK];
 
-        for (int i = 0; i < colours.length; i++) { // 7 different colours
+        for (int i = 0; i < COLOURS.length; i++) { // 7 different colours
             for (int j = 0; j < CARDSPERCOLOUR; j++) { // 15 cards per colour
-                String card = "" + colours[i] + generateBack(colours[i]);
+                String card = "" + COLOURS[i] + generateBack(COLOURS[i]);
                 deck[i * CARDSPERCOLOUR + j] = card; // uses a base 15 system, once one colour is done, increases the value for
                                          // first loop
             }
@@ -181,26 +185,36 @@ public class Mantis {
 
     public static void printColour(char colour) {
 
-        String csi = "\u001b["; // Control Sequence Introducer
-        String reset = csi + 0 + "m";
+        final String CSI = "\u001b["; // Control Sequence Introducer
+        final String RESET = CSI + 0 + "m";
 
-        char[] colourNames = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
-        int[] coloursRed = new int[] { 255, 255, 255, 0, 0, 128, 255 };
-        int[] coloursGreen = new int[] { 0, 165, 255, 255, 0, 0, 192 };
-        int[] coloursBlue = new int[] { 0, 0, 0, 0, 255, 128, 203 };
+        final char[] COLOURNAMES = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        final int[] COLOURSRED = new int[] { 255, 255, 255, 0, 0, 128, 255 };
+        final int[] COLOURSGREEN = new int[] { 0, 165, 255, 255, 0, 0, 192 };
+        final int[] COLOURSBLUE = new int[] { 0, 0, 0, 0, 255, 128, 203 };
 
-        for (int i = 0; i < colourNames.length; i++) {
-            if (colour == colourNames[i]) {
+        for (int i = 0; i < COLOURNAMES.length; i++) {
+            if (colour == COLOURNAMES[i]) {
 
-                String red = coloursRed[i] + ";";
-                String green = coloursGreen[i] + ";";
-                String blue = coloursBlue[i] + "";
+                String red = COLOURSRED[i] + ";";
+                String green = COLOURSGREEN[i] + ";";
+                String blue = COLOURSBLUE[i] + "";
 
-                String background = csi + "48;2;" + red + green + blue + "m";
-                System.out.print(background + "  " + colour + "  " + reset);
+                String background = CSI + "48;2;" + red + green + blue + "m";
+                System.out.print(background + "  " + colour + "  " + RESET);
             }
         }
     }
     
-    public static void printTank
+    public static void printTank(String[] tank) {
+        
+        for (int i = 0; i < tank.length; i++) {
+            if (tank[i] != "0") {
+                char front = getFront(tank[i]);
+
+                printColour(front);
+            }
+        }
+
+    }
 }
