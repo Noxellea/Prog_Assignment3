@@ -29,6 +29,14 @@ public class Mantis {
         // System.out.println(tank[i]);
         // }
 
+        printColour('V');
+        printColour('R');
+        printColour('B');
+        printColour('P');
+        printColour('Y');
+        printColour('G');
+        printColour('O');
+    
     }
 
     public static void printInstructions() {
@@ -170,7 +178,23 @@ public class Mantis {
     }
 
     public static void printColour(char colour) {
+        
+        String csi = "\u001b["; // Control Sequence Introducer
+        String reset = csi + 0 + "m";
 
-        System.out.println();
+        char[] colourNames = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        int[] coloursRed = new int[] { 255, 255, 255, 0, 0, 128, 255 };
+        int[] coloursGreen = new int[] { 0, 165, 255, 255, 0, 0, 192 };
+        int[] coloursBlue = new int[] { 0, 0, 0, 0, 255, 128, 203 };
+
+        for (int i = 0; i < colourNames.length; i++) {
+            if (colour == colourNames[i]) {
+                String red = coloursRed[i] + ";";
+                String green = coloursGreen[i] + ";";
+                String blue = coloursBlue[i] + "";
+                String background = csi + "48;2;" + red + green + blue + "m";
+                System.out.print(background + "  " + colour + "  " + reset);
+            }
+        }
     }
 }
