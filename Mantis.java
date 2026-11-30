@@ -160,15 +160,10 @@ public class Mantis {
     }
 
     public static String[] buildDeck() {
-<<<<<<< HEAD
-        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
-=======
-        Random rand = new Random();
         final int FULLDECK = 105;
         final int CARDSPERCOLOUR = 15;
 
         final char[] COLOURS = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
->>>>>>> 9dcd1084b44944ebaa1dbf21cbe705c6c11abf45
 
         String[] deck = new String[FULLDECK];
 
