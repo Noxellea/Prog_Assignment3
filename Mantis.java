@@ -11,10 +11,10 @@ public class Mantis {
         // System.out.println(generateBack('V'));
         // System.out.println(generateBack('G'));
 
-        String[] deck = buildDeck();
+        // String[] deck = buildDeck();
         // shuffleDeck(deck);
-        String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
-        String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
+        // String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
+        // String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
 
         // for (int i = 0; i < 105; i++) {
         // System.out.println(deck[i]);
@@ -72,8 +72,8 @@ public class Mantis {
         // System.out.println(testDeck1[i]);
         // }
 
-        String[] scorePile = { "PYVP", "0", "0", "0" };
-        String[] scorePile1 = { "0", "0", "0", "0" };
+        // String[] scorePile = { "PYVP", "0", "0", "0" };
+        // String[] scorePile1 = { "0", "0", "0", "0" };
 
         // score(testDeck1, scorePile, "GYRG");
         // System.out.println(steal(scorePile, testDeck1, "PPOV"));
@@ -88,6 +88,7 @@ public class Mantis {
 
         // announceWinner(scorePile, scorePile1);
     
+        runGame();
     }
 
     public static void printInstructions() {
@@ -96,13 +97,13 @@ public class Mantis {
                 "The first player to score at least 15 cards wins.\n" +
                 "\n" +
                 "ON YOUR TURN\n" +
-                "You will see three colours on the vack of the next card.\n" +
-                "Its gront colour is one those three colours.\n" +
+                "You will see three colours on the back of the next card.\n" +
+                "Its front colour is one those three colours.\n" +
                 "Choose Score or Steal before the front is revealed.\n" +
                 "\n" +
                 "SCORE\n" +
                 "If the drawn colour matches cards in your Tank, move all\n" +
-                "matching cards and the drawn card to your Score Pile." +
+                "matching cards and the drawn card to your Score Pile.\n" +
                 "Otherwise, add the drawn card to your Tank.\n" +
                 "\n" +
                 "STEAL\n" +
@@ -315,7 +316,7 @@ public class Mantis {
         boolean added = false;
 
         for (int i = 0; i < cards.length; i++) {
-            if (cards[i].charAt(0) == '0' && !added) {
+            if (cards[i].charAt(0) == '0' && !(added)) {
                 cards[i] = card;
                 added = true;
             }
@@ -338,8 +339,17 @@ public class Mantis {
 
     public static void score(String[] tank, String[] scorePile, String card) {
 
-        addCard(scorePile, card);
-        moveColour(tank, scorePile, card.charAt(0));
+        char colour = getFront(card);
+
+        if (countColours(tank, colour) > 0) {
+            addCard(scorePile, card);
+            moveColour(tank, scorePile, colour);
+        } else {
+            addCard(tank, card);
+        }
+        sortTank(tank);
+
+        
 
     }
 
@@ -371,7 +381,7 @@ public class Mantis {
         printTank(tank2);
         System.out.print("\nPlayer 2's Score: ");
         System.out.print(countCards(score2) + "\n");
-        System.out.print("----------------------------------------");
+        System.out.print("----------------------------------------\n");
     }
 
     public static boolean playTurn(String[] deck, String[] ownTank, String[] opponentTank, String[] scorePile) {
@@ -391,7 +401,7 @@ public class Mantis {
         }
 
         String card = drawCard(deck);
-        System.out.print("\nYou drew: ");
+        System.out.print("You drew: ");
         printColour(card.charAt(0));
 
         if (input.equals("score")) {
@@ -426,6 +436,80 @@ public class Mantis {
                 System.out.println("It's a tie");
             }
         }
+
+    }
+
+    public static void runGame() {
+        Random rand = new Random();
+
+        System.out.println("Welcome to Mantis!");
+        printInstructions();
+
+        String[] deck = buildDeck();
+        shuffleDeck(deck);
+
+        String[] tank1 = dealTank(deck);
+        String[] tank2 = dealTank(deck);
+
+        String[] scorePile1 = new String[deck.length];
+        String[] scorePile2 = new String[deck.length];
+
+        // assigns every value of score with 0
+        for (int i = 0; i < deck.length; i++) {
+            scorePile1[i] = "0";
+            scorePile2[i] = "0";
+        }
+
+        int score1 = countCards(scorePile1);
+        int score2 = countCards(scorePile2);
+
+        boolean startingPlayer = rand.nextBoolean();
+        if (startingPlayer) {
+            System.out.println("\nPlayer 1 starts!\n");
+        } else {
+            System.out.println("\nPlayer 2 starts!\n");
+        }
+
+        boolean currentPlayer = startingPlayer;
+        boolean turn = false;
+
+        while ((score1 < 15 && score2 < 15) || deck[104].equals("0")) {
+            System.out.println("\n\n");
+            if (currentPlayer) {
+                System.out.println("========================================\n" +
+                        "            PLAYER 1'S TURN\n" +
+                        "========================================\n");
+            } else {
+                System.out.println("========================================\n" +
+                        "            PLAYER 2'S TURN\n" +
+                        "========================================\n");
+            }
+
+            printGame(tank1, tank2, scorePile1, scorePile2);
+
+            if (currentPlayer) {
+                turn = playTurn(deck, tank1, tank2, scorePile1);
+                System.out.println("\n");
+            } else {
+                turn = playTurn(deck, tank2, tank1, scorePile2);
+                System.out.println("\n");
+            }
+
+            if (turn) {
+                System.out.println("Successful steal! Extra turn!");
+            } else if (!turn && !currentPlayer) {
+                currentPlayer = true;
+            } else {
+                currentPlayer = false;
+            }
+
+            score1 = countCards(scorePile1);
+            score2 = countCards(scorePile2);
+
+        }
+        
+        printGame(tank1, tank2, scorePile1, scorePile2);
+        announceWinner(scorePile1, scorePile2);
 
     }
     
