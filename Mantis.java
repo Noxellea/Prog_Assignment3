@@ -100,8 +100,6 @@ public class Mantis {
     }
 
     public static String[] buildDeck() {
-        Random rand = new Random();
-
         char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
 
         String[] deck = new String[105];
