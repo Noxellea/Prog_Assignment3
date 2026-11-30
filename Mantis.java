@@ -87,7 +87,7 @@ public class Mantis {
         // System.out.println(playTurn(deck, testDeck1, testDeck1, scorePile));
 
         // announceWinner(scorePile, scorePile1);
-    
+
         runGame();
     }
 
@@ -160,23 +160,19 @@ public class Mantis {
     }
 
     public static String[] buildDeck() {
-<<<<<<< HEAD
-        char[] colours = new char[] { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
-=======
-        Random rand = new Random();
         final int FULLDECK = 105;
         final int CARDSPERCOLOUR = 15;
 
         final char[] COLOURS = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
->>>>>>> 9dcd1084b44944ebaa1dbf21cbe705c6c11abf45
 
         String[] deck = new String[FULLDECK];
 
         for (int i = 0; i < COLOURS.length; i++) { // 7 different colours
             for (int j = 0; j < CARDSPERCOLOUR; j++) { // 15 cards per colour
                 String card = "" + COLOURS[i] + generateBack(COLOURS[i]);
-                deck[i * CARDSPERCOLOUR + j] = card; // uses a base 15 system, once one colour is done, increases the value for
-                                         // first loop
+                deck[i * CARDSPERCOLOUR + j] = card; // uses a base 15 system, once one colour is done, increases the
+                                                     // value for
+                // first loop
             }
         }
 
@@ -257,7 +253,7 @@ public class Mantis {
             }
         }
     }
-    
+
     public static void printTank(String[] tank) {
 
         for (int i = 0; i < tank.length; i++) {
@@ -269,7 +265,7 @@ public class Mantis {
         }
 
     }
-    
+
     public static void sortTank(String[] tank) {
 
         for (int i = 0; i < tank.length - 1; i++) {
@@ -353,8 +349,6 @@ public class Mantis {
         }
         sortTank(tank);
 
-        
-
     }
 
     public static boolean steal(String[] ownTank, String[] opponentTank, String card) {
@@ -416,7 +410,7 @@ public class Mantis {
         }
 
     }
-    
+
     public static void announceWinner(String[] score1, String[] score2) {
 
         int player1 = countCards(score1);
@@ -511,11 +505,10 @@ public class Mantis {
             score2 = countCards(scorePile2);
 
         }
-        
+
         printGame(tank1, tank2, scorePile1, scorePile2);
         announceWinner(scorePile1, scorePile2);
 
     }
-    
 
 }
