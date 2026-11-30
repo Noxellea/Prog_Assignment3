@@ -440,7 +440,7 @@ public class Mantis {
     public static void runGame() {
         Random rand = new Random();
 
-        System.out.println("Welcome to Mantis!");
+        System.out.println("\nWelcome to Mantis!\n");
         printInstructions();
 
         String[] deck = buildDeck();
@@ -471,7 +471,7 @@ public class Mantis {
         boolean currentPlayer = startingPlayer;
         boolean turn = false;
 
-        while ((score1 < 15 && score2 < 15) || deck[104].equals("0")) {
+        while ((score1 < 15 && score2 < 15) && countCards(deck) != 0) {
             System.out.println("\n\n");
             if (currentPlayer) {
                 System.out.println("========================================\n" +
