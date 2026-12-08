@@ -3,92 +3,7 @@ import java.util.Scanner;
 
 public class Mantis {
     public static void main(String[] args) {
-        // printInstructions();
-        // System.out.println(getFront("YRGD"));
-        // System.out.println(getFront("ODJT"));
-        // System.out.println(getBack("YRGD"));
-        // System.out.println(getBack("ODJT"));
-        // System.out.println(generateBack('V'));
-        // System.out.println(generateBack('G'));
-
-        // String[] deck = buildDeck();
-        // shuffleDeck(deck);
-        // String[] testDeck1 = { "VOPV", "POPR", "RRBV", "YGYB", "OYVO" };
-        // String[] testDeck2 = { "0", "RGBR", "YBYG", "VOVY", "BYOB" };
-
-        // for (int i = 0; i < 105; i++) {
-        // System.out.println(deck[i]);
-        // }
-
-        // System.out.println(peekCard(testDeck2));
-        // System.out.println(peekCard(testDeck1));
-        // System.out.println(drawCard(testDeck2));
-        // System.out.println(drawCard(testDeck1));
-
-        // String[] tank = dealTank(testDeck2);
-        // for (int i = 0; i < tank.length; i++) {
-        // System.out.println(tank[i]);
-        // }
-
-        // printColour('V');
-        // printColour('R');
-        // printColour('B');
-        // printColour('P');
-        // printColour('Y');
-        // printColour('G');
-        // printColour('O');
-
-        // printTank(testDeck1);
-        // System.out.println("\n");
-        // printTank(testDeck2);
-
-        // sortTank(testDeck1);
-        // sortTank(testDeck2);
-
-        // for (int i = 0; i < testDeck1.length; i++) {
-        // System.out.println(testDeck1[i]);
-        // }
-
-        // for (int i = 0; i < testDeck2.length; i++) {
-        // System.out.println(testDeck2[i]);
-        // }
-
-        // System.out.println(countCards(testDeck1));
-        // System.out.println(countCards(testDeck2));
-
-        // System.out.println(countColours(testDeck1, 'P'));
-        // System.out.println(countColours(testDeck2, 'B'));
-
-        // addCard(testDeck1, "ABRF");
-        // addCard(testDeck2, "ABRF");
-
-        // moveColour(testDeck1, testDeck2, 'V');
-
-        // for (int i = 0; i < testDeck2.length; i++) {
-        // System.out.println(testDeck2[i]);
-        // }
-
-        // for (int i = 0; i < testDeck1.length; i++) {
-        // System.out.println(testDeck1[i]);
-        // }
-
-        // String[] scorePile = { "PYVP", "0", "0", "0" };
-        // String[] scorePile1 = { "0", "0", "0", "0" };
-
-        // score(testDeck1, scorePile, "GYRG");
-        // System.out.println(steal(scorePile, testDeck1, "PPOV"));
-        // System.out.println(steal(scorePile, testDeck1, "BBOV"));
-
-        // for (int i = 0; i < scorePile.length; i++) {
-        // System.out.println(scorePile[i]);
-        // }
-
-        // printGame(testDeck1, testDeck2, scorePile, scorePile1);
-        // System.out.println(playTurn(deck, testDeck1, testDeck1, scorePile));
-
-        // announceWinner(scorePile, scorePile1);
-
-        // runGame();
+        runGame();
     }
 
     public static void printInstructions() {
@@ -317,6 +232,7 @@ public class Mantis {
 
         int numColour = 0;
 
+        // counts the amount of cards per colour of the deck
         for (int i = 0; i < cards.length; i++) {
             if (getFront(cards[i]) == colour) {
                 numColour++;
