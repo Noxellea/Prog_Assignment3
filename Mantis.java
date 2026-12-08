@@ -160,6 +160,7 @@ public class Mantis {
     }
 
     public static String[] buildDeck() {
+        // details about the deck and cards
         final int FULLDECK = 105;
         final int CARDSPERCOLOUR = 15;
 
@@ -171,8 +172,7 @@ public class Mantis {
             for (int j = 0; j < CARDSPERCOLOUR; j++) { // 15 cards per colour
                 String card = "" + COLOURS[i] + generateBack(COLOURS[i]);
                 deck[i * CARDSPERCOLOUR + j] = card; // uses a base 15 system, once one colour is done, increases the
-                                                     // value for
-                // first loop
+                                                     // value for first loop
             }
         }
 
@@ -184,6 +184,8 @@ public class Mantis {
 
         Random rand = new Random();
 
+        // shuffles by taking one index and a random index in the deck
+        // and swapping places between them, itirates for every index
         for (int i = 0; i < deck.length; i++) {
 
             int randomIndex = rand.nextInt(deck.length);
@@ -195,6 +197,8 @@ public class Mantis {
     }
 
     public static String peekCard(String[] deck) {
+
+        // returns the three back colours of the card
         for (int i = 0; i < deck.length; i++) {
             if (getFront(deck[i]) != '0') { // skips the index if it is a 0
                 return getBack(deck[i]);
@@ -205,6 +209,8 @@ public class Mantis {
     }
 
     public static String drawCard(String[] deck) {
+
+        // changes the array to remove card and replace it with "0"
         for (int i = 0; i < deck.length; i++) {
             if (getFront(deck[i]) != '0') { // skips the index if it is a 0
                 String card = deck[i];
@@ -247,7 +253,7 @@ public class Mantis {
 
                 String red = COLOURSRED[i] + ";";
                 String green = COLOURSGREEN[i] + ";";
-                String blue = COLOURSBLUE[i] + "";
+                String blue = COLOURSBLUE[i] + ""; // no semicolon needed on blue to separate colours
 
                 String background = CSI + "48;2;" + red + green + blue + "m";
                 System.out.print(background + "  " + colour + "  " + RESET);
@@ -259,13 +265,13 @@ public class Mantis {
         boolean first = true;
 
         for (int i = 0; i < tank.length; i++) {
-            if (getFront(tank[i]) != '0') {
+            if (getFront(tank[i]) != '0') { // skips index if its '0'
                 if (!first) {
-                    System.out.print(" ");
+                    System.out.print(" "); // adds spaces between cards as long as its not the first one
                 }
 
                 printColour(getFront(tank[i]));
-                first = false;
+                first = false; // immediatly makes removes the possibility of the card being the first one
             }
 
         }
@@ -275,13 +281,15 @@ public class Mantis {
 
     public static void sortTank(String[] tank) {
 
+        // use of bubble sort to sort the tank in alphabetical order of colours
         for (int i = 0; i < tank.length - 1; i++) {
             for (int j = 0; j < tank.length - i - 1; j++) {
 
                 char frontIndex = getFront(tank[j]);
                 char secondIndex = getFront(tank[j + 1]);
 
-                if ((frontIndex > secondIndex || frontIndex == '0') && secondIndex != '0') {
+                if ((frontIndex > secondIndex || frontIndex == '0') && secondIndex != '0') { // makes sure the 0s also
+                                                                                             // go to the back
                     String temp = tank[j];
                     tank[j] = tank[j + 1];
                     tank[j + 1] = temp;
@@ -366,31 +374,35 @@ public class Mantis {
             addCard(ownTank, card);
             sortTank(ownTank);
             sortTank(opponentTank);
-            return true;
+            return true; // means the player gets another turn
         }
 
         addCard(opponentTank, card);
         sortTank(opponentTank);
-        return false;
+        return false; // turn switches to the other player
 
     }
 
     public static void printGame(String[] tank1, String[] tank2, String[] score1, String[] score2) {
         System.out.println("---------------- MANTIS ----------------");
+
         System.out.print("Player 1's Tank: ");
         printTank(tank1);
         System.out.print("Player 1's Score: ");
         System.out.print(countCards(score1) + "\n");
+
         System.out.print("\nPlayer 2's Tank: ");
         printTank(tank2);
         System.out.print("Player 2's Score: ");
         System.out.print(countCards(score2) + "\n");
+
         System.out.print("----------------------------------------\n");
     }
 
     public static boolean playTurn(String[] deck, String[] ownTank, String[] opponentTank, String[] scorePile) {
         Scanner reader = new Scanner(System.in);
 
+        // part to display the back of the next card
         System.out.println("");
         System.out.print("Next card's back: ");
         String backCard = peekCard(deck);
@@ -400,6 +412,8 @@ public class Mantis {
             }
             printColour(backCard.charAt(i));
         }
+
+        // part to ask for input of score or steal
         System.out.print("\n\nWould you like to score or steal? ");
         String input = reader.nextLine();
         while (!(input.equals("score") || input.equals("steal"))) {
@@ -407,10 +421,12 @@ public class Mantis {
             input = reader.nextLine();
         }
 
+        // drawn card part
         String card = drawCard(deck);
         System.out.print("You drew: ");
         printColour(getFront(card));
 
+        // makes sure the input does the method and regulate the turn
         if (input.equals("score")) {
             score(ownTank, scorePile, card);
             return false;
@@ -425,10 +441,12 @@ public class Mantis {
         int player1 = countCards(score1);
         int player2 = countCards(score2);
 
+        // if both players haven't won, necessarily cards ran out
         if (player1 < 15 && player2 < 15) {
             System.out.println("The deck is empty!");
         }
 
+        // player higher score wins
         if (player1 > player2) {
             System.out.println("Player 1 wins!");
         } else if (player1 < player2) {
@@ -466,6 +484,7 @@ public class Mantis {
         int score1 = countCards(scorePile1);
         int score2 = countCards(scorePile2);
 
+        // randomizes the starting players, true(1) is player 1, false(0) is player 2
         boolean startingPlayer = rand.nextBoolean();
         if (startingPlayer) {
             System.out.println("\nPlayer 1 starts!\n");
@@ -473,9 +492,13 @@ public class Mantis {
             System.out.println("\nPlayer 2 starts!\n");
         }
 
+        // makes sure the current player is the starting one and the turn having the
+        // value to switch players
         boolean currentPlayer = startingPlayer;
         boolean turn = false;
 
+        // keeps playeing the game while the players have less than 15 score and deck
+        // isn't empty yet
         while ((score1 < 15 && score2 < 15) && countCards(deck) != 0) {
             System.out.println("\n\n");
             if (currentPlayer) {
@@ -490,6 +513,7 @@ public class Mantis {
 
             printGame(tank1, tank2, scorePile1, scorePile2);
 
+            // checks if the current player is player 1 (true) or player 2 (false)
             if (currentPlayer) {
                 turn = playTurn(deck, tank1, tank2, scorePile1);
                 System.out.println("\n");
@@ -498,6 +522,7 @@ public class Mantis {
                 System.out.println("\n");
             }
 
+            // makes sure that if the turn is false, you swap players
             if (turn) {
                 System.out.println("Successful steal! Extra turn!");
             } else {
@@ -510,7 +535,7 @@ public class Mantis {
         }
 
         printGame(tank1, tank2, scorePile1, scorePile2);
-        announceWinner(scorePile1, scorePile2);
+        announceWinner(scorePile1, scorePile2); // happens only once after the full game has ran and ended
 
     }
 
