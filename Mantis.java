@@ -88,7 +88,7 @@ public class Mantis {
 
         // announceWinner(scorePile, scorePile1);
 
-        runGame();
+        // runGame();
     }
 
     public static void printInstructions() {
