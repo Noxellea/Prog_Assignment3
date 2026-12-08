@@ -98,7 +98,7 @@ public class Mantis {
                 "\n" +
                 "ON YOUR TURN\n" +
                 "You will see three colours on the back of the next card.\n" +
-                "Its front colour is one those three colours.\n" +
+                "Its front colour is one of those three colours.\n" +
                 "Choose Score or Steal before the front is revealed.\n" +
                 "\n" +
                 "SCORE\n" +
@@ -115,7 +115,7 @@ public class Mantis {
                 "ENDING THE GAME\n" +
                 "Your score is the number of cards in your Score Pile.\n" +
                 "If the deck runs out, the player with the higher score wins.\n" +
-                "If both score are equal, the game end in a tie.\n" +
+                "If both scores are equal, the game ends in a tie.\n" +
                 "\n" +
                 "COLOUR CODES\n" +
                 "R = Red, O = Orange, Y = Yellow, G = Green\n" +
@@ -196,7 +196,7 @@ public class Mantis {
 
     public static String peekCard(String[] deck) {
         for (int i = 0; i < deck.length; i++) {
-            if (deck[i].charAt(0) != '0') { // skips the index if it is a 0
+            if (getFront(deck[i]) != '0') { // skips the index if it is a 0
                 return getBack(deck[i]);
             }
         }
@@ -206,7 +206,7 @@ public class Mantis {
 
     public static String drawCard(String[] deck) {
         for (int i = 0; i < deck.length; i++) {
-            if (deck[i].charAt(0) != '0') { // skips the index if it is a 0
+            if (getFront(deck[i]) != '0') { // skips the index if it is a 0
                 String card = deck[i];
                 deck[i] = "0";
                 return card;
@@ -234,15 +234,16 @@ public class Mantis {
     public static void printColour(char colour) {
 
         final String CSI = "\u001b["; // Control Sequence Introducer
-        final String RESET = CSI + 0 + "m";
+        final String RESET = CSI + 0 + "m"; // end of control sequence
 
-        final char[] COLOURNAMES = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
+        // RGB values in order of the colours with the same indexes
+        final char[] COLOURS = { 'R', 'O', 'Y', 'G', 'B', 'V', 'P' };
         final int[] COLOURSRED = { 255, 255, 255, 0, 0, 128, 255 };
         final int[] COLOURSGREEN = { 0, 165, 255, 255, 0, 0, 192 };
         final int[] COLOURSBLUE = { 0, 0, 0, 0, 255, 128, 203 };
 
-        for (int i = 0; i < COLOURNAMES.length; i++) {
-            if (colour == COLOURNAMES[i]) {
+        for (int i = 0; i < COLOURS.length; i++) {
+            if (colour == COLOURS[i]) {
 
                 String red = COLOURSRED[i] + ";";
                 String green = COLOURSGREEN[i] + ";";
@@ -255,14 +256,20 @@ public class Mantis {
     }
 
     public static void printTank(String[] tank) {
+        boolean first = true;
 
         for (int i = 0; i < tank.length; i++) {
-            if (tank[i].charAt(0) != '0') {
-                char front = getFront(tank[i]);
+            if (getFront(tank[i]) != '0') {
+                if (!first) {
+                    System.out.print(" ");
+                }
 
-                printColour(front);
+                printColour(getFront(tank[i]));
+                first = false;
             }
+
         }
+        System.out.println();
 
     }
 
@@ -271,10 +278,10 @@ public class Mantis {
         for (int i = 0; i < tank.length - 1; i++) {
             for (int j = 0; j < tank.length - i - 1; j++) {
 
-                final char FRONTINDEX = getFront(tank[j]);
-                final char SECONDINDEX = getFront(tank[j + 1]);
+                char frontIndex = getFront(tank[j]);
+                char secondIndex = getFront(tank[j + 1]);
 
-                if ((FRONTINDEX > SECONDINDEX || FRONTINDEX == '0') && SECONDINDEX != '0') {
+                if ((frontIndex > secondIndex || frontIndex == '0') && secondIndex != '0') {
                     String temp = tank[j];
                     tank[j] = tank[j + 1];
                     tank[j + 1] = temp;
@@ -289,8 +296,8 @@ public class Mantis {
         int numCards = 0;
 
         for (int i = 0; i < cards.length; i++) {
-            if (cards[i].charAt(0) != '0') {
-                numCards += 1;
+            if (getFront(cards[i]) != '0') {
+                numCards++;
             }
         }
 
@@ -298,13 +305,13 @@ public class Mantis {
 
     }
 
-    public static int countColours(String[] cards, char colour) {
+    public static int countColour(String[] cards, char colour) {
 
         int numColour = 0;
 
         for (int i = 0; i < cards.length; i++) {
-            if (cards[i].charAt(0) == colour) {
-                numColour += 1;
+            if (getFront(cards[i]) == colour) {
+                numColour++;
             }
         }
 
@@ -316,7 +323,7 @@ public class Mantis {
         boolean added = false;
 
         for (int i = 0; i < cards.length; i++) {
-            if (cards[i].charAt(0) == '0' && !(added)) {
+            if (getFront(cards[i]) == '0' && !(added)) {
                 cards[i] = card;
                 added = true;
             }
@@ -327,7 +334,7 @@ public class Mantis {
     public static void moveColour(String[] source, String[] destination, char colour) {
 
         for (int i = 0; i < source.length; i++) {
-            if (source[i].charAt(0) == colour) {
+            if (getFront(source[i]) == colour) {
 
                 addCard(destination, source[i]);
                 source[i] = "0";
@@ -341,26 +348,25 @@ public class Mantis {
 
         char colour = getFront(card);
 
-        if (countColours(tank, colour) > 0) {
+        if (countColour(tank, colour) > 0) {
             addCard(scorePile, card);
             moveColour(tank, scorePile, colour);
         } else {
             addCard(tank, card);
         }
+
         sortTank(tank);
 
     }
 
     public static boolean steal(String[] ownTank, String[] opponentTank, String card) {
 
-        for (int i = 0; i < opponentTank.length; i++) {
-            if (opponentTank[i].charAt(0) == card.charAt(0)) {
-                moveColour(opponentTank, ownTank, card.charAt(0));
-                addCard(ownTank, card);
-                sortTank(ownTank);
-                sortTank(opponentTank);
-                return true;
-            }
+        if (countColour(opponentTank, getFront(card)) > 0) {
+            moveColour(opponentTank, ownTank, getFront(card));
+            addCard(ownTank, card);
+            sortTank(ownTank);
+            sortTank(opponentTank);
+            return true;
         }
 
         addCard(opponentTank, card);
@@ -373,11 +379,11 @@ public class Mantis {
         System.out.println("---------------- MANTIS ----------------");
         System.out.print("Player 1's Tank: ");
         printTank(tank1);
-        System.out.print("\nPlayer 1's Score: ");
+        System.out.print("Player 1's Score: ");
         System.out.print(countCards(score1) + "\n");
         System.out.print("\nPlayer 2's Tank: ");
         printTank(tank2);
-        System.out.print("\nPlayer 2's Score: ");
+        System.out.print("Player 2's Score: ");
         System.out.print(countCards(score2) + "\n");
         System.out.print("----------------------------------------\n");
     }
@@ -389,9 +395,12 @@ public class Mantis {
         System.out.print("Next card's back: ");
         String backCard = peekCard(deck);
         for (int i = 0; i < backCard.length(); i++) {
+            if (i > 0) {
+                System.out.print(" ");
+            }
             printColour(backCard.charAt(i));
         }
-        System.out.print("\nWould you like to score or steal?");
+        System.out.print("\n\nWould you like to score or steal? ");
         String input = reader.nextLine();
         while (!(input.equals("score") || input.equals("steal"))) {
             System.out.println("Please enter a valid input");
@@ -400,7 +409,7 @@ public class Mantis {
 
         String card = drawCard(deck);
         System.out.print("You drew: ");
-        printColour(card.charAt(0));
+        printColour(getFront(card));
 
         if (input.equals("score")) {
             score(ownTank, scorePile, card);
@@ -416,23 +425,16 @@ public class Mantis {
         int player1 = countCards(score1);
         int player2 = countCards(score2);
 
-        if (player1 >= 15 || player2 >= 15) {
-            if (player1 > player2) {
-                System.out.println("Player 1 wins!");
-            } else if (player1 < player2) {
-                System.out.println("Player 2 wins!");
-            } else {
-                System.out.println("It's a tie");
-            }
-        } else {
+        if (player1 < 15 && player2 < 15) {
             System.out.println("The deck is empty!");
-            if (player1 > player2) {
-                System.out.println("Player 1 wins!");
-            } else if (player1 < player2) {
-                System.out.println("Player 2 wins!");
-            } else {
-                System.out.println("It's a tie");
-            }
+        }
+
+        if (player1 > player2) {
+            System.out.println("Player 1 wins!");
+        } else if (player1 < player2) {
+            System.out.println("Player 2 wins!");
+        } else {
+            System.out.println("It's a tie!");
         }
 
     }
@@ -448,6 +450,9 @@ public class Mantis {
 
         String[] tank1 = dealTank(deck);
         String[] tank2 = dealTank(deck);
+
+        sortTank(tank1);
+        sortTank(tank2);
 
         String[] scorePile1 = new String[deck.length];
         String[] scorePile2 = new String[deck.length];
@@ -495,10 +500,8 @@ public class Mantis {
 
             if (turn) {
                 System.out.println("Successful steal! Extra turn!");
-            } else if (!turn && !currentPlayer) {
-                currentPlayer = true;
             } else {
-                currentPlayer = false;
+                currentPlayer = !currentPlayer;
             }
 
             score1 = countCards(scorePile1);
